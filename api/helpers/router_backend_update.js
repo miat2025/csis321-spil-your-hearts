@@ -76,7 +76,63 @@ router.delete("/location/:id", async (req, res) => {
     const location_id = req.params.id;
 
     try {
-        await delete_db_row(location, location_id)
+        await delete_db_row("location", location_id)
+        res.status(200).json({status: "ok"})
+    }
+    catch (e) {
+        console.log(e)
+        res.status(500).json({status: "error", message: e})
+    }
+})
+
+router.post("/series/add", async (req, res) => {
+    const { series } = req.body;
+
+    let add_query = `INSERT INTO series (name, description, start_date, end_date) VALUES ($1, $2, $3, $4)`
+
+    try {
+        await db.pgGetPool().query(add_query, series);
+        res.status(200).json({status: "ok"})
+    }
+    catch (e) {
+        console.log(e)
+        res.status(500).json({status: "error", message: e})
+    }
+})
+
+router.delete("/series/:id", async (req, res) => {
+    const series_id = req.params.id;
+
+    try {
+        await delete_db_row("series", series_id)
+        res.status(200).json({status: "ok"})
+    }
+    catch (e) {
+        console.log(e)
+        res.status(500).json({status: "error", message: e})
+    }
+})
+
+router.post("/chapel_title/add", async (req, res) => {
+    const { chapel_title } = req.body;
+
+    let add_query = `INSERT INTO chapel_title (title, weekday, time_start, time_end, credits) VALUES ($1, $2, $3, $4, $5)`
+
+    try {
+        await db.pgGetPool().query(add_query, series);
+        res.status(200).json({status: "ok"})
+    }
+    catch (e) {
+        console.log(e)
+        res.status(500).json({status: "error", message: e})
+    }
+})
+
+router.delete("/chapel_title/:id", async (req, res) => {
+    const chapel_title_id = req.params.id;
+
+    try {
+        await delete_db_row("chapel_title", chapel_title_id)
         res.status(200).json({status: "ok"})
     }
     catch (e) {
