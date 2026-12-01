@@ -139,22 +139,15 @@ h1 {
     background-color: #7998AC;
     align-items: center;
 
-    table{
+    #data-container
+    {
         position: relative;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
         margin-top: 20px;
-        margin-bottom: 20px;
-
-
-        th{
-            padding: 6px;
-            font-size: 25px;
-            text-align: left;
-            color: #1F2A42;
-        }
-        td{
-            font-size: 18px;
-            padding: 6px;
-            color: #F3F5F8;
-        }
+        margin-bottom: 10px;
+        background-color: #7998AC;
+        align-items: center;
     }
 }
