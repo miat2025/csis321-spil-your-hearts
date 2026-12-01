@@ -1,5 +1,6 @@
 const express = require("express");
 const db = require("../db.js");
+const placeholder = require("./placeholder.js");
 
 // create router
 const router = express.Router();
@@ -7,17 +8,26 @@ const router = express.Router();
 
 router.post("/event-speaker", async (req, res) => {
     // we are gonna list the new speaker set.
-    const { speakers } = req.body;
+    const { data } = req.body;
 
-    // remove what is on the db
-
-    // add the new people
+    try {
+        insert_db_row(
+            "event_speakers", 
+            "(event_id, person_id, confirmed)",
+            data
+        )
+        res.status(200).json({status: "ok"})
+    }
+    catch (e) {
+        console.log(e)
+        res.status(500).json({status: "error", message: e})
+    }
 
 })
 
 router.post("/event-host", async (req, res) => {
     // we are gonna list the new speaker set.
-    const { host } = req.body;
+    const { data } = req.body;
 
     // remove what is on the db
 
@@ -148,6 +158,15 @@ router.delete("/chapel_title/:id", async (req, res) => {
  */
 async function delete_db_row(table, id){
     await db.pgGetPool().query(`DELETE FROM ${table} WHERE id = $1`, [id]);
+}
+
+async function insert_db_row(table, columns, data) {
+    // create query
+    let query = `INSERT INTO ${table} ${columns} VALUES ${placeholder(data)}`
+    console.log(query)
+
+    // add data
+    await db.pgGetPool().query(query, data.flat())
 }
 
 // export

@@ -11,9 +11,10 @@
         <script>
             console.log("he")
             async function main() {
-                let params = {person: ["bro", "sister", "he@mail.com", null, null, "false"]};
+                let params = {data: [[50, 19, "true"]]};
                 //await fetchPostBackend('/ud/people/add', params)
-                await fetchDeleteBackend('/ud/people/58');
+                //await fetchDeleteBackend('/ud/people/58');
+                await fetchPostBackend('/ud/event-speaker', params)
                 console.log("done")
             }
 
