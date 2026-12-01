@@ -11,7 +11,7 @@ const router = express.Router();
 router.get("/full_list", async (req, res) => {
     try {
         let query = `
-            SELECT first_name, last_name, is_gfu FROM people;
+            SELECT id, first_name, last_name, is_gfu FROM people;
         `
         let data = (await db.pgGetPool().query(query)).rows;
         res.status(200).json(data)

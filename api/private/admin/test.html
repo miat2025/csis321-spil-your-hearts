@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Test page</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    	<meta type="description" content="">
+	</head>
+	<body>
+        <script src="js/common/common.js"></script>
+        <script>
+            console.log("he")
+            async function main() {
+                let params = {person: ["bro", "sister", "he@mail.com", null, null, "false"]};
+                //await fetchPostBackend('/ud/people/add', params)
+                await fetchDeleteBackend('/ud/people/58');
+                console.log("done")
+            }
+
+            main();
+        </script>
+	</body>
+</html>
