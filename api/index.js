@@ -44,9 +44,8 @@ const chapelRouter = require(HELPER_DEST + "/router_chapel").default
 app.use("/chapels", chapelRouter)
 
 // speaker routers
-app.get("/speakers/:get", async (req, res) => {
-    res.status(200).json(["ok"])
-})
+const peopleRouter = require(HELPER_DEST + "/router_people")
+app.use("/people", peopleRouter)
 
 // backend router manager
 const beRouter = require(HELPER_DEST + "/router_backend")
