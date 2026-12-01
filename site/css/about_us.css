@@ -166,12 +166,9 @@
     text-align: left;
     left: 0;
     width: inherit;
-    display: flex;
     font-size: 1.2em;
     margin: 20px;
     color: #F3F5F8;
-    justify-content: flex-start;
-    flex-direction: column;
     padding-bottom: 58px;
 }
 
