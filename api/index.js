@@ -10,6 +10,7 @@ const path = require('node:path');
 
 // importing required custom files
 const m = require('./main.js')
+const db = require("./db.js");
 
 // constant vars
 const HELPER_DEST = './helpers'
@@ -46,45 +47,84 @@ app.use("/be", beRouter)
 
 // event end points
 
-app.get("/events", (req, res) => {
+app.get("/events", async (req, res) => {
 
 });
 
-app.get("/events/full", (req, res) => {
+app.get("/events/full", async (req, res) => {
     
 });
 
-app.get("/events/ext", (req, res) => {
+app.get("/events/ext", async (req, res) => {
     
 });
 
 // people endpoints
 
-app.get("/people", (req, res) => {
+app.get("/people", async (req, res) => {
+    try {
+        let query = `SELECT id, first_name, last_name FROM people;`
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
+});
+
+app.get("/people/school", async (req, res) => {
+    try {
+        let query = `SELECT id, first_name, last_name FROM people WHERE is_gfu = true;`
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
+});
+
+app.get("/people/:id", async (req, res) => {
+    let id = req.params.id;
+    try {
+        let query = `SELECT first_name, last_name FROM people WHERE id = $1;`
+        let data = (await db.pgGetPool().query(query, [id])).rows[0];
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
+});
+
+
+// speakers and hosts
+
+app.get("/speaker/event/id", async (req, res) => {
     
 });
 
-app.get("/people/:id", (req, res) => {
-    
-});
-
-app.get("/people/school", (req, res) => {
+app.get("/host/event/id", async (req, res) => {
     
 });
 
 // location end points
 
-app.get("/locations", (req, res) => {
+app.get("/locations", async (req, res) => {
     
 });
 
-app.get("/location/:id", (req, res) => {
+app.get("/location/:id", async (req, res) => {
     
 });
 
 // chapel titles
 
-app.get("/speaker/:id", (req, res) => {
+app.get("/speaker/:id", async (req, res) => {
     
 });
 
