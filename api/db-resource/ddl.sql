@@ -100,3 +100,25 @@ CREATE TABLE event_hosts (
 
 CREATE INDEX idx_eSpeaker_pId ON event_speakers(person_id);
 CREATE INDEX idx_eHost_pId ON event_hosts(person_id);
+
+
+CREATE TABLE form_submisson (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    first_name VARCHAR(63) NOT NULL,
+    last_name VARCHAR(63) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    event_id BIGINT REFERENCES events(id) ON DELETE RESTRICT,
+    first_ct_choice BIGINT NOT NULL
+        REFERENCES series(id) ON DELETE RESTRICT,
+    second_ct_choice BIGINT
+        REFERENCES series(id) ON DELETE RESTRICT,
+    third_ct_choice BIGINT
+        REFERENCES series(id) ON DELETE RESTRICT,
+    first_propmt TEXT NOT NULL,
+    second_prompt TEXT NOT NULL,
+    third_prompt TEXT NOT NULL,
+    acknowledged BOOLEAN
+);
+
+CREATE INDEX idx_sub_lname ON form_submisson(last_name);
+CREATE INDEX idx_sub_fname ON form_submisson(first_name);
