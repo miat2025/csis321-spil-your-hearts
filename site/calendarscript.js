@@ -9,6 +9,7 @@ const backDrop = document.getElementById('modalBackDrop');
 const eventTitleInput = document.getElementById('eventTitleInput');
 const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+/**This function opens the modal for a specific date */
 function openModal(date) {
   clicked = date;
 
@@ -24,6 +25,7 @@ function openModal(date) {
   backDrop.style.display = 'block';
 }
 
+/**This function loads the calendar with the current month and year */
 function load() {
   const dt = new Date();
 
@@ -81,6 +83,7 @@ function load() {
   }
 }
 
+/**This function closes the modal */
 function closeModal() {
   eventTitleInput.classList.remove('error');
   newEventModal.style.display = 'none';
@@ -91,6 +94,7 @@ function closeModal() {
   load();
 }
 
+/**This function saves a new event */
 function saveEvent() {
   if (eventTitleInput.value) {
     eventTitleInput.classList.remove('error');
@@ -107,12 +111,14 @@ function saveEvent() {
   }
 }
 
+/**This function deletes an existing event */
 function deleteEvent() {
   events = events.filter(e => e.date !== clicked);
   localStorage.setItem('events', JSON.stringify(events));
   closeModal();
 }
 
+/**This function initializes the buttons */
 function initButtons() {
   document.getElementById('nextButton').addEventListener('click', () => {
     nav++;
