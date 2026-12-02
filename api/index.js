@@ -64,6 +64,14 @@ app.get("/people", (req, res) => {
     
 });
 
+app.get("/people/:id", (req, res) => {
+    
+});
+
+app.get("/people/school", (req, res) => {
+    
+});
+
 // location end points
 
 app.get("/locations", (req, res) => {
