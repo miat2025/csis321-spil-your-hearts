@@ -104,18 +104,57 @@ app.get("/people/:id", async (req, res) => {
 
 // speakers and hosts
 
-app.get("/speaker/event/id", async (req, res) => {
-    
+app.get("/speaker/event/:id", async (req, res) => {
+    let id = req.params.id;
+    try {
+        let query = `
+                SELECT p.first_name, p.last_name 
+                FROM event_speakers es
+                JOIN people p ON p.id = es.event_id
+                WHERE p.id = $1;
+            `
+        let data = (await db.pgGetPool().query(query, [id])).rows;
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 });
 
-app.get("/host/event/id", async (req, res) => {
-    
+app.get("/host/event/:id", async (req, res) => {
+    let id = req.params.id;
+    try {
+        let query = `
+                SELECT p.first_name, p.last_name 
+                FROM event_hosts eh
+                JOIN people p ON p.id = eh.event_id
+                WHERE p.id = $1;
+            `
+        let data = (await db.pgGetPool().query(query, [id])).rows;
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 });
 
 // location end points
 
 app.get("/locations", async (req, res) => {
-    
+    try {
+        let query = `SELECT id, first_name, last_name FROM people;`
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 });
 
 app.get("/location/:id", async (req, res) => {
