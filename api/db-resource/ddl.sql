@@ -65,6 +65,8 @@ CREATE TABLE events (
     new_time_end TIME DEFAULT NULL, -- if not null, there are is a new end time
     new_credits INTEGER DEFAULT NULL, -- if not null, there is a different credit count
 
+    is_elective BOOLEAN DEFAULT FALSE;
+
     location_id BIGINT REFERENCES location(id) 
         ON DELETE SET NULL ON UPDATE CASCADE,
     chapel_title_id BIGINT REFERENCES chapel_title(id) 
@@ -74,6 +76,7 @@ CREATE TABLE events (
 );
 
 CREATE INDEX idx_event_time ON events(new_time_start); -- when selecting for times
+CREATE INDEX idx_events_is_elective ON events(is_elective);
 
 CREATE TABLE event_speakers (
     event_id BIGINT NOT NULL,
