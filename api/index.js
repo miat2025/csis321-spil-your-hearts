@@ -51,11 +51,15 @@ app.get("/events", async (req, res) => {
 
 });
 
-app.get("/events/full", async (req, res) => {
+app.get("/events/next", async (req, res) => {
     
 });
 
-app.get("/events/ext", async (req, res) => {
+app.get("/events/nextExt", async (req, res) => {
+    
+});
+
+app.get("/event/:id", async (req, res) => {
     
 });
 
@@ -146,7 +150,7 @@ app.get("/host/event/:id", async (req, res) => {
 
 app.get("/locations", async (req, res) => {
     try {
-        let query = `SELECT id, first_name, last_name FROM people;`
+        let query = `SELECT * FROM location;`
         let data = (await db.pgGetPool().query(query)).rows;
         res.status(200).json(data)
 
@@ -158,18 +162,18 @@ app.get("/locations", async (req, res) => {
 });
 
 app.get("/location/:id", async (req, res) => {
-    
+    let id = req.params.id;
+    try {
+        let query = `SELECT * FROM location WHERE id = $1;`
+        let data = (await db.pgGetPool().query(query, [id])).rows[0];
+        delete data.id
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 });
-
-// chapel titles
-
-app.get("/speaker/:id", async (req, res) => {
-    
-});
-
-// speaker routers
-const peopleRouter = require(HELPER_DEST + "/router_people")
-app.use("/people", peopleRouter);
-
 
 app.listen(3003, () => console.log("listening on port 3003"))
