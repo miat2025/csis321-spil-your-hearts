@@ -102,7 +102,7 @@ CREATE INDEX idx_eSpeaker_pId ON event_speakers(person_id);
 CREATE INDEX idx_eHost_pId ON event_hosts(person_id);
 
 
-CREATE TABLE form_submisson (
+CREATE TABLE form_submission (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     first_name VARCHAR(63) NOT NULL,
     last_name VARCHAR(63) NOT NULL,
@@ -117,7 +117,8 @@ CREATE TABLE form_submisson (
     first_propmt TEXT NOT NULL,
     second_prompt TEXT NOT NULL,
     third_prompt TEXT NOT NULL,
-    acknowledged BOOLEAN
+    acknowledged BOOLEAN,
+    completed BOOLEAN
 );
 
 CREATE INDEX idx_sub_lname ON form_submisson(last_name);
