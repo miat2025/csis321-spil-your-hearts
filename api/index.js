@@ -40,7 +40,6 @@ app.get("/test", async (req, res)=> {
     res.json(o);
 });
 
-
 // backend router manager
 const beRouter = require(HELPER_DEST + "/router_backend")
 app.use("/be", beRouter)
@@ -48,19 +47,141 @@ app.use("/be", beRouter)
 // event end points
 
 app.get("/events", async (req, res) => {
+    try {
+        let query = `
+            SELECT 
+                e.id,
+                e.title,
+                e.date,
+                COALESCE(e.new_time_start, ct.time_start) AS time_start,
+                COALESCE(e.new_time_end, ct.time_end) AS time_end,
+                l.name AS location_name,
+                l.code,
+                s.name AS series_name,
+                ct.credits,
+                ct.title
+            FROM events e
+            JOIN location l 
+                ON e.location_id = l.id
+            JOIN chapel_title ct
+                ON e.chapel_title_id = ct.id
+            JOIN series s
+                ON e.event_series_id = s.id
+            ORDER BY date;
+        `
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
 
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 });
 
 app.get("/events/next", async (req, res) => {
-    
+    try {
+        let query = `
+            SELECT 
+                e.id,
+                e.title,
+                e.date,
+                COALESCE(e.new_time_start, ct.time_start) AS time_start,
+                COALESCE(e.new_time_end, ct.time_end) AS time_end,
+                l.name AS location_name,
+                l.code,
+                s.name AS series_name,
+                ct.credits,
+                ct.title
+            FROM events e
+            JOIN location l 
+                ON e.location_id = l.id
+            JOIN chapel_title ct
+                ON e.chapel_title_id = ct.id
+            JOIN series s
+                ON e.event_series_id = s.id
+            WHERE e.date >= CURRENT_DATE AND e.is_elective = false
+            ORDER BY date
+            ASC LIMIT 5;
+        `
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 });
 
 app.get("/events/nextExt", async (req, res) => {
-    
+    try {
+        let query = `
+            SELECT 
+                e.id,
+                e.title,
+                e.date,
+                COALESCE(e.new_time_start, ct.time_start) AS time_start,
+                COALESCE(e.new_time_end, ct.time_end) AS time_end,
+                l.name AS location_name,
+                l.code,
+                s.name AS series_name,
+                ct.credits,
+                ct.title
+            FROM events e
+            JOIN location l 
+                ON e.location_id = l.id
+            JOIN chapel_title ct
+                ON e.chapel_title_id = ct.id
+            JOIN series s
+                ON e.event_series_id = s.id
+            WHERE date >= CURRENT_DATE 
+            ORDER BY date
+            ASC LIMIT 10;
+        `
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 });
 
 app.get("/event/:id", async (req, res) => {
-    
+    let id = req.params.id;
+    try {
+        let query = `
+            SELECT 
+                e.title,
+                e.date,
+                COALESCE(e.new_time_start, ct.time_start) AS time_start,
+                COALESCE(e.new_time_end, ct.time_end) AS time_end,
+                l.name AS location_name,
+                l.code,
+                s.name AS series_name,
+                ct.credits,
+                ct.title,
+                e.is_elective
+            FROM events e
+            JOIN location l 
+                ON e.location_id = l.id
+            JOIN chapel_title ct
+                ON e.chapel_title_id = ct.id
+            JOIN series s
+                ON e.event_series_id = s.id
+            WHERE e.id = $1
+            ORDER BY date
+        `
+        let data = (await db.pgGetPool().query(query, [id])).rows[0];
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 });
 
 // people endpoints
@@ -104,7 +225,6 @@ app.get("/people/:id", async (req, res) => {
         res.status(500).json(["Internal Error"])
     }
 });
-
 
 // speakers and hosts
 
