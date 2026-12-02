@@ -39,17 +39,50 @@ app.get("/test", async (req, res)=> {
     res.json(o);
 });
 
-// chapel routers
-const chapelRouter = require(HELPER_DEST + "/router_chapel").default
-app.use("/chapels", chapelRouter)
-
-// speaker routers
-const peopleRouter = require(HELPER_DEST + "/router_people")
-app.use("/people", peopleRouter)
 
 // backend router manager
 const beRouter = require(HELPER_DEST + "/router_backend")
 app.use("/be", beRouter)
+
+// event end points
+
+app.get("/events", (req, res) => {
+
+});
+
+app.get("/events/full", (req, res) => {
+    
+});
+
+app.get("/events/ext", (req, res) => {
+    
+});
+
+// people endpoints
+
+app.get("/people", (req, res) => {
+    
+});
+
+// location end points
+
+app.get("/locations", (req, res) => {
+    
+});
+
+app.get("/location/:id", (req, res) => {
+    
+});
+
+// chapel titles
+
+app.get("/speaker/:id", (req, res) => {
+    
+});
+
+// speaker routers
+const peopleRouter = require(HELPER_DEST + "/router_people")
+app.use("/people", peopleRouter);
 
 
 app.listen(3003, () => console.log("listening on port 3003"))
