@@ -21,7 +21,7 @@ async function fetchGet(link) {
 }
 
 async function fetchGetBackend(route) {
-    return await fetchGet(`${window.location.origin}` + route) //Removed /be to fetch data from the backend
+    return await fetchGet(`api-csis321.oregonbr.com` + route) //Removed /be to fetch data from the backend
 }
 
 async function fetchPost(link, params) {
@@ -45,4 +45,8 @@ async function fetchPost(link, params) {
             rej(e);
         })
     })
+}
+
+async function fetchPostBackend(route, params) {
+    return await fetchPost(`api-csis321.oregonbr.com` + route, params)
 }
