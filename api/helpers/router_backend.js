@@ -12,6 +12,24 @@ const router = express.Router();
 // use this router for updating
 const beudRouter = require("./router_backend_update");
 router.use("/ud", beudRouter);
+
+router.get("/stats", async (req, res) => {
+
+})
+
+router.get('/people', async (req, res) => {
+    let query = `SELECT id, last_name, first_name FROM people;`
+
+    try{
+        let people_data = (await db.pgGetPool().query(query)).rows
+        res.status(200).json(people_data)
+    }
+    catch (e) {
+        // on error return error
+        res.status(500).json({status: "error", message: e})
+    }
+})
+
 router.get('/events', async (req, res)=>{
     //const settings = req.body;
 
@@ -43,18 +61,32 @@ router.get('/events', async (req, res)=>{
     res.status(200).json(result);
 })
 
-// get a list of 
-router.get('/people', async (req, res) => {
-    let query = `SELECT id, last_name, first_name FROM people;`
+router.get("/locations", async (req, res) => {
 
-    try{
-        let people_data = (await db.pgGetPool().query(query)).rows
-        res.status(200).json(people_data)
-    }
-    catch (e) {
-        // on error return error
-        res.status(500).json({status: "error", message: e})
-    }
+})
+
+router.get("/series", async (req, res) => {
+
+})
+
+router.get("/chapel_title", async (req, res) => {
+
+})
+
+router.get("/forms/series/:id", async (req, res) => {
+
+})
+
+router.get("/forms/chapel/:id", async (req, res) => {
+
+})
+
+router.get("/forms", async (req, res) => {
+
+})
+
+router.get("/form/:id", async (req, res) => {
+
 })
 
 module.exports = router;
