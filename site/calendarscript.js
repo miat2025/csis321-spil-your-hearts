@@ -94,30 +94,6 @@ function closeModal() {
   load();
 }
 
-/**This function saves a new event */
-function saveEvent() {
-  if (eventTitleInput.value) {
-    eventTitleInput.classList.remove('error');
-
-    events.push({
-      date: clicked,
-      title: eventTitleInput.value,
-    });
-
-    localStorage.setItem('events', JSON.stringify(events));
-    closeModal();
-  } else {
-    eventTitleInput.classList.add('error');
-  }
-}
-
-/**This function deletes an existing event */
-function deleteEvent() {
-  events = events.filter(e => e.date !== clicked);
-  localStorage.setItem('events', JSON.stringify(events));
-  closeModal();
-}
-
 /**This function initializes the buttons */
 function initButtons() {
   document.getElementById('nextButton').addEventListener('click', () => {
