@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Calendar
+        </title>
+        <link rel="stylesheet" href="css/reset.css">
+        <link rel="stylesheet" href="css/common.css">
+        <meta charset = "UTF-8">
+        <meta name ="viewport" content="width-device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/calendar.css">
+    </head>
+    <body>
+        <div id="main-contain">
+            <div id = "nav-container">
+                <div id = "nav-links" class = "nav-element">
+                    <a href = "index.html" class = "nav-link-element">Home</a>
+                    <a href = "chapels.html" class = "nav-link-element">Chapels</a>
+                    <a href = "events.html" class = "nav-link-element">Events</a>
+                    <a href = "#" class = "nav-link-element">Calendar</a>
+                    <a href = "series.html" class = "nav-link-element">Series</a>
+                    <a href = "submissions.html" class = "nav-link-element">Submissions</a>
+                </div>
+                <div class="nav-head">
+                    Admin 
+                </div>
+            </div>
+        </div>
+        <div id = "body-container">
+            <br>
+            <h1 id = "title-container">Main Calendar</h1>
+        </div>
+    </body>
+    <body1>
+                
+    
+                <div id="month-container">
+                  <div id="month-head">
+                    <div id="monthDisplay"></div>
+                    <div>
+                      <button id="backButton">Back</button>
+                      <button id="nextButton">Next</button>
+                    </div>
+                  </div>
+
+                  <div id="weekdays">
+                    <div>Sunday</div>
+                    <div>Monday</div>
+                    <div>Tuesday</div>
+                    <div>Wednesday</div>
+                    <div>Thursday</div>
+                    <div>Friday</div>
+                    <div>Saturday</div>
+                  </div>
+
+                  <div id="calendar"></div>
+                </div>
+
+                <div id="newEventModal">
+                  <h2>New Event</h2>
+
+                  <input id="eventTitleInput" placeholder="Event Title" />
+
+                  <button id="saveButton">Save</button>
+                  <button id="cancelButton">Cancel</button>
+                </div>
+
+                <div id="deleteEventModal">
+                  <h2>Event</h2>
+
+                  <p id="eventText"></p>
+
+                  <button id="deleteButton">Delete</button>
+                  <button id="closeButton">Close</button>
+                </div>
+
+                <div id="modalBackDrop"></div>
+
+    <script src="./js/calendarScript.js"></script>
+  </body1>
+</html>

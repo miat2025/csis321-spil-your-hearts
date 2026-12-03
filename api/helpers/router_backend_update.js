@@ -1,6 +1,5 @@
 const express = require("express");
 const db = require("../db.js");
-const placeholder = require("./placeholder.js");
 
 // create router
 const router = express.Router();
@@ -57,7 +56,7 @@ router.delete("/people/:id", async (req, res) => {
     const person_id = req.params.id;
 
     try {
-        await delete_db_row("people", person_id)
+        await db.delete_db_row("people", person_id)
         res.status(200).json({status: "ok"})
     }
     catch (e) {
@@ -86,7 +85,7 @@ router.delete("/location/:id", async (req, res) => {
     const location_id = req.params.id;
 
     try {
-        await delete_db_row("location", location_id)
+        await db.delete_db_row("location", location_id)
         res.status(200).json({status: "ok"})
     }
     catch (e) {
@@ -114,7 +113,7 @@ router.delete("/series/:id", async (req, res) => {
     const series_id = req.params.id;
 
     try {
-        await delete_db_row("series", series_id)
+        await db.delete_db_row("series", series_id)
         res.status(200).json({status: "ok"})
     }
     catch (e) {
@@ -129,7 +128,7 @@ router.post("/chapel_title/add", async (req, res) => {
     let add_query = `INSERT INTO chapel_title (title, weekday, time_start, time_end, credits) VALUES ($1, $2, $3, $4, $5)`
 
     try {
-        await db.pgGetPool().query(add_query, series);
+        await db.pgGetPool().query(add_query, chapel_title);
         res.status(200).json({status: "ok"})
     }
     catch (e) {
@@ -142,7 +141,7 @@ router.delete("/chapel_title/:id", async (req, res) => {
     const chapel_title_id = req.params.id;
 
     try {
-        await delete_db_row("chapel_title", chapel_title_id)
+        await db.delete_db_row("chapel_title", chapel_title_id)
         res.status(200).json({status: "ok"})
     }
     catch (e) {
@@ -150,24 +149,6 @@ router.delete("/chapel_title/:id", async (req, res) => {
         res.status(500).json({status: "error", message: e})
     }
 })
-
-/**
- * delete an element from a table
- * @param {string} table name of table
- * @param {integer} id id of element to delete from cell
- */
-async function delete_db_row(table, id){
-    await db.pgGetPool().query(`DELETE FROM ${table} WHERE id = $1`, [id]);
-}
-
-async function insert_db_row(table, columns, data) {
-    // create query
-    let query = `INSERT INTO ${table} ${columns} VALUES ${placeholder(data)}`
-    console.log(query)
-
-    // add data
-    await db.pgGetPool().query(query, data.flat())
-}
 
 // export
 module.exports = router;

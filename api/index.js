@@ -296,4 +296,34 @@ app.get("/location/:id", async (req, res) => {
     }
 });
 
+app.post("/forms/submit", async (req,res) => {
+    let { data } = req.body;
+
+    try {
+        // send data through parser. 
+        await db.insert_db_row(
+            "form_submission", 
+            `(
+                first_name,
+                last_name,
+                email,
+                event_id,
+                first_ct_choice,
+                second_ct_choice,
+                third_ct_choice,
+                first_prompt,
+                second_prompt,
+                third_prompt,
+                acknowledged
+            )`,
+            data
+        )
+        res.status(200).json({status: "ok"})
+    }
+    catch (e) {
+        console.log(e)
+        res.status(500).json({status: "error", message: e})
+    }
+})
+
 app.listen(3003, () => console.log("listening on port 3003"))

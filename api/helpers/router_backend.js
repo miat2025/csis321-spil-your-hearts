@@ -71,8 +71,8 @@ router.get('/events', async (req, res)=>{
         e.id,
         e.title,
         e.date,
-        COALESCE(e.new_time_start, ct.time_start) AS time_start,
-        COALESCE(e.new_time_end, ct.time_end) AS time_end,
+        COALESCE(e.new_time_start, ct.time_start) AS event_time_start,
+        COALESCE(e.new_time_end, ct.time_end) AS event_time_end,
         l.name AS location_name,
         l.code,
         s.*,
@@ -92,31 +92,89 @@ router.get('/events', async (req, res)=>{
 })
 
 router.get("/locations", async (req, res) => {
+    let query = `SELECT * FROM location;`
+    try {
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
 
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 })
 
 router.get("/series", async (req, res) => {
+    let query = `SELECT * FROM series;`
+    try {
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
 
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 })
 
 router.get("/chapel_title", async (req, res) => {
+    let query = `SELECT * FROM chapel_title;`
+    try {
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
 
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 })
 
-router.get("/forms/series/:id", async (req, res) => {
+router.get("/forms/event/:id", async (req, res) => {
+    let id = req.params.id;
 
-})
+    let query = `SELECT * FROM form_submissions WHERE event_id = $1;`
+    try {
+        // query data
+        let data = (await db.pgGetPool().query(query, [id])).rows[0];
 
-router.get("/forms/chapel/:id", async (req, res) => {
+        // delete the id from the result since, we know it
+        if(data) delete data.id
+        res.status(200).json(data)
 
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 })
 
 router.get("/forms", async (req, res) => {
-
+    let query = `SELECT * FROM form_submission;`
+    try {
+        let data = (await db.pgGetPool().query(query)).rows;
+        res.status(200).json(data)
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 })
 
 router.get("/form/:id", async (req, res) => {
+    let id = req.params.id;
 
+    let query = `SELECT * FROM form_submissions WHERE id = $1;`
+    try {
+        let data = (await db.pgGetPool().query(query, [id])).rows[0];
+
+        if(data) delete data.id;
+        res.status(200).json(data);
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
 })
 
 module.exports = router;

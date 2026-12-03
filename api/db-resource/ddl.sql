@@ -117,7 +117,7 @@ CREATE TABLE form_submission (
         REFERENCES series(id) ON DELETE RESTRICT,
     third_ct_choice BIGINT
         REFERENCES series(id) ON DELETE RESTRICT,
-    first_propmt TEXT NOT NULL,
+    first_prompt TEXT NOT NULL,
     second_prompt TEXT NOT NULL,
     third_prompt TEXT NOT NULL,
     acknowledged BOOLEAN,
