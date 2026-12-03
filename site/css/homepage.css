@@ -160,7 +160,7 @@
   background-position: center;
   background-repeat: no-repeat;
 
-  background-image: url("../home-page-slideshow/chapel.webp");
+  background-image: url("../home-page/chapel.webp");
   animation: changeBackground 12s infinite;
 }
 
@@ -256,9 +256,6 @@
 {
     position: relative;
     width: inherit;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
     margin: auto;
     padding: 20px;
     margin-top: 10px;
@@ -293,16 +290,20 @@
 }
 
 .interest-link
-    {
-      position: right;
-      width: inherit;
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      margin: auto;
-      margin-top: 10px;
-      margin-bottom:10px;
-      margin-left: 100px;
+ {
+    position: relative;
+    width: inherit;
+    margin-top: 10px;
+    margin-bottom:10px;
+    text-align: center;
+    margin-left: 250px;
+}
 
-      text-align: center;
+#interest-text
+    {
+        padding: 6px;
+        font-size: 20px;
+        width: fit-content;
+        margin-top: 150px;
+        margin-bottom:10px;
     }

@@ -139,6 +139,25 @@ h1 {
     background-color: #7998AC;
     align-items: center;
 
+<<<<<<< HEAD
+    table{
+        position: relative;
+        margin-top: 20px;
+        margin-bottom: 20px;
+
+
+        th{
+            padding: 6px;
+            font-size: 25px;
+            text-align: left;
+            color: #1F2A42;
+        }
+        td{
+            font-size: 18px;
+            padding: 6px;
+            color: #F3F5F8;
+        }
+=======
     #data-container
     {
         position: relative;
@@ -149,5 +168,6 @@ h1 {
         margin-bottom: 10px;
         background-color: #7998AC;
         align-items: center;
+>>>>>>> 005ca22e0290ea8ab8996c7cfa02da7dfe8b9383
     }
 }
