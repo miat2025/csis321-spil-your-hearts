@@ -290,14 +290,14 @@
 }
 
 .interest-link
-    {
-      position: right;
-      width: inherit;
-      margin: auto;
-      margin-top: 10px;
-      margin-bottom:10px;
-      text-align: center;
-    }
+ {
+    position: relative;
+    width: inherit;
+    margin-top: 10px;
+    margin-bottom:10px;
+    text-align: center;
+    margin-left: 250px;
+}
 
 #interest-text
     {
@@ -306,5 +306,4 @@
         width: fit-content;
         margin-top: 10px;
         margin-bottom:10px;
-        margin-left: 100px;
     }
