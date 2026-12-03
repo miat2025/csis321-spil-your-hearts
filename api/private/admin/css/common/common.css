@@ -139,6 +139,7 @@ h1 {
     background-color: #7998AC;
     align-items: center;
 
+<<<<<<< HEAD
     table{
         position: relative;
         margin-top: 20px;
@@ -156,5 +157,17 @@ h1 {
             padding: 6px;
             color: #F3F5F8;
         }
+=======
+    #data-container
+    {
+        position: relative;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        background-color: #7998AC;
+        align-items: center;
+>>>>>>> 005ca22e0290ea8ab8996c7cfa02da7dfe8b9383
     }
 }
