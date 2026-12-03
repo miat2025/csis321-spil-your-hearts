@@ -4,7 +4,6 @@
  * @returns JSON
  */
 async function fetchGet(link) {
-    console.log(link)
     return new Promise ((res, rej)=>{
         fetch(link).then(responce => {
             if (!responce.ok) {console.log(`HTTP error! status: ${responce.status}`, link);}
@@ -27,7 +26,6 @@ async function fetchGetBackend(route) {
 
 async function fetchPost(link, params) {
     const postData = JSON.stringify(params);
-    console.log(link)
     return new Promise ((res, rej)=>{
         fetch(link, {
             method: 'POST',
