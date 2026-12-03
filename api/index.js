@@ -11,6 +11,7 @@ const path = require('node:path');
 // importing required custom files
 const m = require('./main.js')
 const db = require("./db.js");
+const placeholder = require("./helpers/placeholder.js")
 
 // constant vars
 const HELPER_DEST = './helpers'
@@ -24,14 +25,18 @@ app.get("/", (req, res) => {
 });
 
 // ADD ADMIN AUTHENTICATION LATER
-app.get("/admin", (req, res) => {
-    res.sendFile(__dirname + '/private/admin/index.html');
-});
+
+app.use("/admin/css", express.static(path.join(__dirname, "private/admin/css")));
+app.use("/admin/js", express.static(path.join(__dirname, "private/admin/js")));
+
 app.get("/admin/:page", (req, res) => {
 	res.sendFile(path.join(__dirname, "private/admin", `${req.params.page}.html`))
 });
-app.use("/admin/css", express.static(path.join(__dirname, "private/admin/css")));
-app.use("/admin/js", express.static(path.join(__dirname, "private/admin/js")));
+
+app.get("/admin", (req, res) => {
+    res.sendFile(__dirname + '/private/admin/index.html');
+});
+
 
 // testing route
 app.get("/test", async (req, res)=> {
@@ -295,6 +300,39 @@ app.get("/location/:id", async (req, res) => {
         res.status(500).json(["Internal Error"])
     }
 });
+
+// chapel titles
+
+app.get("/ct/:id", async (req, res) => {
+    let id_list = (req.params.id).split(',');
+
+    // filter ids
+    let filtered_ids = [];
+
+    for(const id of id_list) {
+        let id_num = Number(id);
+
+        // check if id is a number
+        if(Number.isNaN(id_num)) {
+            res.status(500).json({status: "error", message: "not a valid number"});
+            return
+        }
+
+        filtered_ids.push(id_num);
+    }
+    try {
+        let query = `SELECT * FROM chapel_title WHERE id IN ${placeholder([filtered_ids])};`
+        let data = (await db.pgGetPool().query(query, filtered_ids)).rows;
+        res.status(200).json(data)
+
+    } catch(error) {
+        // if something is wrong, return proper statsus code
+        console.log(error)
+        res.status(500).json(["Internal Error"])
+    }
+});
+
+// forms 
 
 app.post("/forms/submit", async (req,res) => {
     let { data } = req.body;

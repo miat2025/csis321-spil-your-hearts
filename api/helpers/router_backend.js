@@ -150,7 +150,23 @@ router.get("/forms/event/:id", async (req, res) => {
 })
 
 router.get("/forms", async (req, res) => {
-    let query = `SELECT * FROM form_submission;`
+    let query = `
+    SELECT 
+        fs.*, 
+        ct1.title AS ct1_title,
+        ct2.title AS ct2_title,
+        ct3.title AS ct3_title
+    FROM form_submission fs
+    LEFT JOIN chapel_title ct1 ON ct1.id = fs.first_ct_choice
+    LEFT JOIN chapel_title ct2 ON ct2.id = fs.second_ct_choice
+    LEFT JOIN chapel_title ct3 ON ct3.id = fs.third_ct_choice
+    ORDER BY id ASC
+    ;`
+
+    let query2 = `
+    SELECT 
+        *
+    FROM form_submission ;`
     try {
         let data = (await db.pgGetPool().query(query)).rows;
         res.status(200).json(data)
