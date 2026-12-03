@@ -4,6 +4,7 @@
  * @returns JSON
  */
 async function fetchGet(link) {
+    console.log(link)
     return new Promise ((res, rej)=>{
         fetch(link).then(responce => {
             if (!responce.ok) {console.log(`HTTP error! status: ${responce.status}`, link);}
@@ -21,11 +22,12 @@ async function fetchGet(link) {
 }
 
 async function fetchGetBackend(route) {
-    return await fetchGet(`api-csis321.oregonbr.com` + route) //Removed /be to fetch data from the backend
+    return await fetchGet(`https://api-csis321.oregonbr.com` + route) //Removed /be to fetch data from the backend
 }
 
 async function fetchPost(link, params) {
     const postData = JSON.stringify(params);
+    console.log(link)
     return new Promise ((res, rej)=>{
         fetch(link, {
             method: 'POST',
@@ -48,5 +50,5 @@ async function fetchPost(link, params) {
 }
 
 async function fetchPostBackend(route, params) {
-    return await fetchPost(`api-csis321.oregonbr.com` + route, params)
+    return await fetchPost(`https://api-csis321.oregonbr.com` + route, params)
 }
