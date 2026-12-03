@@ -25,14 +25,18 @@ app.get("/", (req, res) => {
 });
 
 // ADD ADMIN AUTHENTICATION LATER
-app.get("/admin", (req, res) => {
-    res.sendFile(__dirname + '/private/admin/index.html');
-});
+
+app.use("/admin/css", express.static(path.join(__dirname, "private/admin/css")));
+app.use("/admin/js", express.static(path.join(__dirname, "private/admin/js")));
+
 app.get("/admin/:page", (req, res) => {
 	res.sendFile(path.join(__dirname, "private/admin", `${req.params.page}.html`))
 });
-app.use("/admin/css", express.static(path.join(__dirname, "private/admin/css")));
-app.use("/admin/js", express.static(path.join(__dirname, "private/admin/js")));
+
+app.get("/admin", (req, res) => {
+    res.sendFile(__dirname + '/private/admin/index.html');
+});
+
 
 // testing route
 app.get("/test", async (req, res)=> {
