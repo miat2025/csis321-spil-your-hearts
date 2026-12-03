@@ -160,7 +160,7 @@
   background-position: center;
   background-repeat: no-repeat;
 
-  background-image: url("../home-page-slideshow/chapel.webp");
+  background-image: url("../home-page/chapel.webp");
   animation: changeBackground 12s infinite;
 }
 
