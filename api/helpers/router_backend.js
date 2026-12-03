@@ -76,7 +76,7 @@ router.get('/events', async (req, res)=>{
         l.name AS location_name,
         l.code,
         s.*,
-        ct.*,
+        ct.*
     FROM events e
     JOIN location l 
         ON e.location_id = l.id
