@@ -150,3 +150,12 @@ form{
   margin-left: 25px;
   margin-right: 75px;
 }
+
+#collage{
+       position: relative;
+    width: inherit;
+    margin: auto;
+    padding: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}

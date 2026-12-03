@@ -1,3 +1,7 @@
+async function main() {
+    
+}
+
 async function submitForm() {
     console.log("begin submission")
 
@@ -40,3 +44,5 @@ async function submitForm() {
         alert("There was an error. Please try again later")
     }
 }
+
+main();
