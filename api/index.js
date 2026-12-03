@@ -296,4 +296,8 @@ app.get("/location/:id", async (req, res) => {
     }
 });
 
+app.post("/forms/submit", async (req,res) => {
+    
+})
+
 app.listen(3003, () => console.log("listening on port 3003"))
