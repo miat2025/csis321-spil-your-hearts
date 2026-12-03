@@ -4,8 +4,8 @@
 // TODO ACTUALLY COME BACK AND COMMENT
 
 const db = require('../db.js')
-const csv_parse = require("../helpers/data_parse.js")
-const csv_placeholder = require("../helpers/placeholder.js")
+const csv_parse = require("./data_parse.js")
+const csv_placeholder = require("./placeholder.js")
 
 /**
  * Class for uploading data onto the database
