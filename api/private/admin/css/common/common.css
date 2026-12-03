@@ -5,6 +5,7 @@
 
 h1 {
     font-size: 30px;
+    padding: 10px;
 }
 
 .admin-table {
@@ -170,4 +171,16 @@ h1 {
         align-items: center;
 >>>>>>> 005ca22e0290ea8ab8996c7cfa02da7dfe8b9383
     }
+}
+
+thead
+{
+    padding: 10px;
+    text-align: center;
+}
+
+tbody
+{
+    padding: 10px;
+    text-align: left;
 }
