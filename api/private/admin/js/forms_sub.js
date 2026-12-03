@@ -65,7 +65,7 @@ class FormsTable extends TableManager {
             let a_prompt = document.createElement("td");
             a_prompt.textContent = row.acknowledged;
 
-            row_element.append(id_ele, f_name_ele, email_ele, f_name_ele, s_ct_choice,t_ct_choice,f_prompt,s_prompt,t_prompt, a_prompt);
+            row_element.append(f_name_ele, l_name_ele, email_ele, f_ct_ele, s_ct_choice, t_ct_choice,f_prompt,s_prompt,t_prompt, a_prompt);
             table.append(row_element)
         }
     }
