@@ -30,28 +30,28 @@ class FormsTable extends TableManager {
             let id_ele = document.createElement("td");
             id_ele.textContent = row.id;
 
-            // add date
+            // f_name
             let f_name_ele = document.createElement("td");
             f_name_ele.textContent = row.first_name;
 
-            // add chaple title
+            // last name
             let l_name_ele = document.createElement("td");
             l_name_ele.textContent = row.last_name;
 
-            // add time
+            // add email
             let email_ele = document.createElement("td");
             email_ele.textContent = row.email;
 
-             // add time
+             // add choice 1
             let f_ct_ele = document.createElement("td");
-            f_ct_ele.textContent = row.first_ct_choice;
+            f_ct_ele.textContent = row.ct1_title;
 
-             // add time
+            // add choice 2
             let s_ct_choice = document.createElement("td");
-            s_ct_choice.textContent = row.second_ct_choice;
+            s_ct_choice.textContent = row.ct2_title;
 
             let t_ct_choice = document.createElement("td");
-            t_ct_choice.textContent = row.third_ct_choice;
+            t_ct_choice.textContent = row.ct3_title;
 
             let f_prompt = document.createElement("td");
             f_prompt.textContent = row.first_prompt;
