@@ -150,7 +150,7 @@ router.get("/forms/event/:id", async (req, res) => {
 })
 
 router.get("/forms", async (req, res) => {
-    let query = `SELECT * FROM form_submissions;`
+    let query = `SELECT * FROM form_submission;`
     try {
         let data = (await db.pgGetPool().query(query)).rows;
         res.status(200).json(data)
