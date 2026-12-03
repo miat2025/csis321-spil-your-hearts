@@ -151,3 +151,8 @@ h1 {
         align-items: center;
     }
 }
+
+th{
+    padding: 10px;
+    text-align: left;
+}
