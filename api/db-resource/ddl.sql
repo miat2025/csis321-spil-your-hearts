@@ -110,6 +110,7 @@ CREATE TABLE form_submission (
     first_name VARCHAR(63) NOT NULL,
     last_name VARCHAR(63) NOT NULL,
     email VARCHAR(255) NOT NULL,
+    date TIMESTAMP NOT NULL DEFAULT NOW(),
     event_id BIGINT REFERENCES events(id) ON DELETE RESTRICT,
     first_ct_choice BIGINT NOT NULL
         REFERENCES series(id) ON DELETE RESTRICT,
