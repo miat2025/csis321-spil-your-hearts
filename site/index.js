@@ -10,13 +10,15 @@ function setNextEvents(data) {
     
     for (const row of data) {
         console.log(row)
-        let card = createEventCard(row.title, row.date, row.time_start);
+        let card = createEventCard(row);
         main.append(card);
     }
 
-    function createEventCard(title, Date, time ){
+    function createEventCard(row){
+        let id = row.id;
+
         let main = document.createElement("div");
-        main.id = `upcoming-events-${i}`;
+        main.id = `upcoming-events-${id}`;
         main.classList.add("upcoming");
 
         let up_contianer = document.createElement("div");
@@ -24,17 +26,26 @@ function setNextEvents(data) {
         
         // add chapel title
         let title_ele = document.createElement("h2");
-        title_ele.id = `upcoming-event-title-${i}`
-        title_ele.textContent = title;
+        title_ele.id = `upcoming-event-title-${id}`;
+        title_ele.textContent = row.title;
 
         // add date
+        let date_ele = document.createElement("p");
+        date_ele.classList.add("upcoming-event-date");
+        date_ele.textContent = row.date;
 
         // add time
+        let time_ele = document.createElement("p");
+        time_ele.classList.add("upcoming-event-time");
+        time_ele.textContent = row.time_start;
 
         // chapel credit
+        let credits_ele = document.createElement("p");
+        credits_ele.classList.add("upcoming-event-credit");
+        credits_ele.textContent = `Credits: ${row.credits}`;
 
         // append elements
-        up_contianer.append(title);
+        up_contianer.append(title_ele, date_ele, time_ele, credits_ele);
         main.append(up_contianer);
 
         i++;
