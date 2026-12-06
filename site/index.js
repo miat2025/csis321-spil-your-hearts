@@ -32,17 +32,19 @@ function setNextEvents(data) {
         // add date
         let date_ele = document.createElement("p");
         date_ele.classList.add("upcoming-event-date");
-        date_ele.textContent = row.date;
+        date_ele.textContent = getFormatDate(row.date);
 
         // add time
         let time_ele = document.createElement("p");
         time_ele.classList.add("upcoming-event-time");
-        time_ele.textContent = row.time_start;
+        time_ele.textContent = formatNonMilitary(row.time_start);
 
         // chapel credit
         let credits_ele = document.createElement("p");
         credits_ele.classList.add("upcoming-event-credit");
-        credits_ele.textContent = `Credits: ${row.credits}`;
+
+        let credit_text = (row.is_elective) ? `Elective Credit: ` : `Chapel Credits: `
+        credits_ele.textContent = credit_text + row.credits;
 
         // append elements
         up_contianer.append(title_ele, date_ele, time_ele, credits_ele);
