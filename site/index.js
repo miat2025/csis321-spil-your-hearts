@@ -5,7 +5,6 @@ async function main() {
 }
 
 function setNextEvents(data) {
-    let i = 1;
     let main = document.getElementById("upcoming-rows");
     
     for (const row of data) {
@@ -49,8 +48,6 @@ function setNextEvents(data) {
         // append elements
         up_contianer.append(title_ele, date_ele, time_ele, credits_ele);
         main.append(up_contianer);
-
-        i++;
 
         return main;
     }
