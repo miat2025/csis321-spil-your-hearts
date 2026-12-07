@@ -26,7 +26,9 @@ function setNextEvents(data) {
         // add chapel title
         let title_ele = document.createElement("h2");
         title_ele.id = `upcoming-event-title-${id}`;
-        title_ele.textContent = row.title;
+
+        let title_text = (row.is_elective) ? row.event_title : row.ct_title;
+        title_ele.textContent = title_text;
 
         // add date
         let date_ele = document.createElement("p");
