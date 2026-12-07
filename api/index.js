@@ -51,6 +51,7 @@ app.use("/be", beRouter)
 
 // event end points
 
+// get all events
 app.get("/events", async (req, res) => {
     try {
         let query = `
@@ -58,6 +59,7 @@ app.get("/events", async (req, res) => {
                 e.id,
                 e.title,
                 e.date,
+                e.is_elective,
                 COALESCE(e.new_time_start, ct.time_start) AS time_start,
                 COALESCE(e.new_time_end, ct.time_end) AS time_end,
                 l.name AS location_name,
@@ -84,28 +86,30 @@ app.get("/events", async (req, res) => {
     }
 });
 
+// get next 5 events
 app.get("/events/next", async (req, res) => {
     try {
         let query = `
             SELECT 
                 e.id,
-                e.title,
+                e.title AS event_title,
                 e.date,
+                e.is_elective,
                 COALESCE(e.new_time_start, ct.time_start) AS time_start,
                 COALESCE(e.new_time_end, ct.time_end) AS time_end,
                 l.name AS location_name,
                 l.code,
                 s.name AS series_name,
-                ct.credits,
-                ct.title
+                COALESCE(ct.credits, e.new_credits) AS credits,
+                ct.title AS ct_title
             FROM events e
-            JOIN location l 
+            LEFT JOIN location l 
                 ON e.location_id = l.id
-            JOIN chapel_title ct
+            LEFT JOIN chapel_title ct
                 ON e.chapel_title_id = ct.id
-            JOIN series s
+            LEFT JOIN series s
                 ON e.event_series_id = s.id
-            WHERE e.date >= CURRENT_DATE AND e.is_elective = false
+            WHERE e.date >= CURRENT_DATE
             ORDER BY date
             ASC LIMIT 5;
         `
@@ -119,28 +123,30 @@ app.get("/events/next", async (req, res) => {
     }
 });
 
+// get next 10 events
 app.get("/events/nextExt", async (req, res) => {
     try {
         let query = `
             SELECT 
                 e.id,
-                e.title,
+                e.title AS event_title,
                 e.date,
+                e.is_elective,
                 COALESCE(e.new_time_start, ct.time_start) AS time_start,
                 COALESCE(e.new_time_end, ct.time_end) AS time_end,
                 l.name AS location_name,
                 l.code,
                 s.name AS series_name,
-                ct.credits,
-                ct.title
+                COALESCE(ct.credits, e.new_credits) AS credits,
+                ct.title AS ct_title
             FROM events e
-            JOIN location l 
+            LEFT JOIN location l 
                 ON e.location_id = l.id
-            JOIN chapel_title ct
+            LEFT JOIN chapel_title ct
                 ON e.chapel_title_id = ct.id
-            JOIN series s
+            LEFT JOIN series s
                 ON e.event_series_id = s.id
-            WHERE date >= CURRENT_DATE 
+            WHERE e.date >= CURRENT_DATE
             ORDER BY date
             ASC LIMIT 10;
         `
@@ -154,6 +160,7 @@ app.get("/events/nextExt", async (req, res) => {
     }
 });
 
+// get an event by id
 app.get("/event/:id", async (req, res) => {
     let id = req.params.id;
     try {
@@ -191,6 +198,7 @@ app.get("/event/:id", async (req, res) => {
 
 // people endpoints
 
+// get people
 app.get("/people", async (req, res) => {
     try {
         let query = `SELECT id, first_name, last_name FROM people;`
@@ -204,6 +212,7 @@ app.get("/people", async (req, res) => {
     }
 });
 
+// get people at this school
 app.get("/people/school", async (req, res) => {
     try {
         let query = `SELECT id, first_name, last_name FROM people WHERE is_gfu = true;`
@@ -217,6 +226,7 @@ app.get("/people/school", async (req, res) => {
     }
 });
 
+// get person by id
 app.get("/people/:id", async (req, res) => {
     let id = req.params.id;
     try {
@@ -233,6 +243,7 @@ app.get("/people/:id", async (req, res) => {
 
 // speakers and hosts
 
+// get speakers for an event
 app.get("/speaker/event/:id", async (req, res) => {
     let id = req.params.id;
     try {
@@ -252,6 +263,7 @@ app.get("/speaker/event/:id", async (req, res) => {
     }
 });
 
+// get host for an event
 app.get("/host/event/:id", async (req, res) => {
     let id = req.params.id;
     try {
@@ -273,6 +285,7 @@ app.get("/host/event/:id", async (req, res) => {
 
 // location end points
 
+// get locations avaiable
 app.get("/locations", async (req, res) => {
     try {
         let query = `SELECT * FROM location;`
@@ -286,6 +299,7 @@ app.get("/locations", async (req, res) => {
     }
 });
 
+// get location by id
 app.get("/location/:id", async (req, res) => {
     let id = req.params.id;
     try {
