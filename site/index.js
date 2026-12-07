@@ -1,14 +1,18 @@
 async function main() {
     let y = await fetchGetBackend("/events/next")
     console.log(y)
+    // load events
     setNextEvents(y);
+
+    // add filters
+    eventFilterUpdate()
+
 }
 
 function setNextEvents(data) {
     let main = document.getElementById("upcoming-rows");
     
     for (const row of data) {
-        console.log(row)
         let card = createEventCard(row);
         main.append(card);
     }
@@ -19,6 +23,7 @@ function setNextEvents(data) {
         let main = document.createElement("div");
         main.id = `upcoming-events-${id}`;
         main.classList.add("upcoming");
+        main.setAttribute("is_elective", row.is_elective)
 
         let up_contianer = document.createElement("div");
         up_contianer.classList.add("upcoming-event");
@@ -53,6 +58,37 @@ function setNextEvents(data) {
 
         return main;
     }
+}
+
+function eventFilterUpdate() {
+    let value = document.getElementById("filter").value;
+
+    // get the container with elements
+    let elements = document.getElementById('upcoming-rows').children;
+    console.log(elements)
+    for (const row of elements) {
+
+        // show for a sec
+        row.style.display = "flex"
+
+        // get is elective
+        let is_elective = row.getAttribute('is_elective')
+        console.log(is_elective)
+
+        // if chapel filter
+        if(value == 'cc') {
+            if(is_elective == "true") {row.style.display = "none";}
+        }
+        // is elective filter
+        else if(value == 'ec') {
+            if(is_elective != "true") {row.style.display = "none";}
+        }
+
+        console.log(row)
+
+    }
+
+
 }
 
 main();

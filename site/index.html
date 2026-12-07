@@ -30,17 +30,16 @@
                 <div id = "slideshow">  
                     <div class = "slideshow"></div>
                 </div>
-                <h1 id = "title-container">Upcoming</h1>
-                <select id = "filter">
-                    <option value="Chapel Credit">Chapel Credit</option>
-                    <option value="Elective Credit">Elective Credit</option>
+                <h1 id="title-container">Upcoming</h1>
+                <select id="filter" onchange="eventFilterUpdate()">
+                    <option value="t">All events</option>
+                    <option value="cc">Chapel Credit</option>
+                    <option value="ec">Elective Credit</option>
                 </select>
                 <div id="upcoming-rows"> <!-- the following will be populated by api -->
                 </div>
                 <div id="see_more">
-                    <a href = "main_calender.html" class = "see-more">
-                        See more
-                    </a>
+                    <a href="main_calender.html" class = "see-more">See more</a>
                 </div>
                 <div id="see_more">
                     <img class = "interest-image" src = "home-page/interest-form.png" alt = "Interest Image">
