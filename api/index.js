@@ -126,7 +126,7 @@ app.get("/events/nextExt", async (req, res) => {
         let query = `
             SELECT 
                 e.id,
-                e.title,
+                e.title AS event_title,
                 e.date,
                 e.is_elective,
                 COALESCE(e.new_time_start, ct.time_start) AS time_start,
@@ -134,16 +134,16 @@ app.get("/events/nextExt", async (req, res) => {
                 l.name AS location_name,
                 l.code,
                 s.name AS series_name,
-                ct.credits,
-                ct.title
+                COALESCE(ct.credits, e.new_credits) AS credits,
+                ct.title AS ct_title
             FROM events e
-            JOIN location l 
+            LEFT JOIN location l 
                 ON e.location_id = l.id
-            JOIN chapel_title ct
+            LEFT JOIN chapel_title ct
                 ON e.chapel_title_id = ct.id
-            JOIN series s
+            LEFT JOIN series s
                 ON e.event_series_id = s.id
-            WHERE date >= CURRENT_DATE 
+            WHERE e.date >= CURRENT_DATE
             ORDER BY date
             ASC LIMIT 10;
         `
