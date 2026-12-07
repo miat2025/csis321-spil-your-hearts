@@ -51,6 +51,7 @@ app.use("/be", beRouter)
 
 // event end points
 
+// get all events
 app.get("/events", async (req, res) => {
     try {
         let query = `
@@ -85,6 +86,7 @@ app.get("/events", async (req, res) => {
     }
 });
 
+// get next 5 events
 app.get("/events/next", async (req, res) => {
     try {
         let query = `
@@ -121,6 +123,7 @@ app.get("/events/next", async (req, res) => {
     }
 });
 
+// get next 10 events
 app.get("/events/nextExt", async (req, res) => {
     try {
         let query = `
@@ -157,6 +160,7 @@ app.get("/events/nextExt", async (req, res) => {
     }
 });
 
+// get an event by id
 app.get("/event/:id", async (req, res) => {
     let id = req.params.id;
     try {
@@ -194,6 +198,7 @@ app.get("/event/:id", async (req, res) => {
 
 // people endpoints
 
+// get people
 app.get("/people", async (req, res) => {
     try {
         let query = `SELECT id, first_name, last_name FROM people;`
@@ -207,6 +212,7 @@ app.get("/people", async (req, res) => {
     }
 });
 
+// get people at this school
 app.get("/people/school", async (req, res) => {
     try {
         let query = `SELECT id, first_name, last_name FROM people WHERE is_gfu = true;`
@@ -220,6 +226,7 @@ app.get("/people/school", async (req, res) => {
     }
 });
 
+// get person by id
 app.get("/people/:id", async (req, res) => {
     let id = req.params.id;
     try {
@@ -236,6 +243,7 @@ app.get("/people/:id", async (req, res) => {
 
 // speakers and hosts
 
+// get speakers for an event
 app.get("/speaker/event/:id", async (req, res) => {
     let id = req.params.id;
     try {
@@ -255,6 +263,7 @@ app.get("/speaker/event/:id", async (req, res) => {
     }
 });
 
+// get host for an event
 app.get("/host/event/:id", async (req, res) => {
     let id = req.params.id;
     try {
@@ -276,6 +285,7 @@ app.get("/host/event/:id", async (req, res) => {
 
 // location end points
 
+// get locations avaiable
 app.get("/locations", async (req, res) => {
     try {
         let query = `SELECT * FROM location;`
@@ -289,6 +299,7 @@ app.get("/locations", async (req, res) => {
     }
 });
 
+// get location by id
 app.get("/location/:id", async (req, res) => {
     let id = req.params.id;
     try {
