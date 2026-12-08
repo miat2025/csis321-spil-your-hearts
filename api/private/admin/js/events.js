@@ -64,14 +64,16 @@ class EventsTable extends TableManager {
             // add speaker
             let speaker = document.createElement("td");
             speaker.id = `speaker-${row.id}`
-            speaker.append(this.createPeopleDropdownButton("No speakers...", () => {
-                let button_ele = document.querySelector(`#speaker-${row.id}`)
-                console.log(location)
-            }))
+            // speaker.append(this.createPeopleDropdownButton("No speakers...", () => {
+            //     let button_ele = document.querySelector(`#speaker-${row.id}`)
+            //     console.log(location)
+            // }))
 
             // add host
             let host_ele = document.createElement("td");
-            host_ele.append(this.createPeopleDropdownButton("No Hosts..."))
+
+            host_ele.textContent = '';
+            //host_ele.append(this.createPeopleDropdownButton("No Hosts..."))
 
             row_element.append(id_ele, date_ele,ct_ele,time_ele,speaker,host_ele);
             table.append(row_element)
