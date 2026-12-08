@@ -68,7 +68,7 @@ router.get('/events', async (req, res)=>{
      // create query
     let query = `
     SELECT 
-        e.id,
+        e.id AS event_id,
         e.title,
         e.date,
         COALESCE(e.new_time_start, ct.time_start) AS event_time_start,
