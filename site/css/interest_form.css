@@ -171,6 +171,14 @@ form{
     margin: 20px auto;
 }
 
+#form-information
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 100px;
+}
+
 #form-questions{
     display: flex;
     flex-direction: column;
@@ -180,4 +188,5 @@ form{
 #form-photo{
     flex: 1;
     position: relative;
+    width: 75%;
 }
