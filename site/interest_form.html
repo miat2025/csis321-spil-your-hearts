@@ -7,7 +7,8 @@
         <link rel="stylesheet" href="css/reset.css">
         <link rel="stylesheet" href="css/interest_form.css">
         <meta charset = "UTF-8">
-        <meta name ="viewport" content="width-device-width, initial-scale=1.0">
+        <meta name ="viewport" co
+         nmntent="width-device-width, initial-scale=1.0">
     </head>
     <body>
         <div id="main-contain">
@@ -69,16 +70,22 @@
                         <option value="14">Thurs. 12/10: Be Renewed</option>
                         <option value="15">Fri. 12/11: Be Neighbors</option>
                     </select><br>
-                    <img id = "collage" src = "interest-form/collage.jpg" alt = "Interest Image">
-                    <label for="what">What and how are you wanting to share?</label>
-                    <textarea name="what" rows="8" cols="50" id="form-what"></textarea><br>
-                    <label for="why">Why are you wanting to share this?</label>
-                    <textarea name="why" rows="8" cols="50" id="form-why"></textarea><br>
-                    <label for="how">How does it apply to the chapel you selected?</label>
-                    <textarea name="how" rows="8" cols="50" id="form-how"></textarea><br>
-                    <label for="consent">To acknowledge that you understand submitting this interest form does not guarantee an opportunity to share during chapel, type "yes" below:</label>
-                    <input type="text" id="consent" name="consent"><br>
-                    <input type="button" value="Submit" onclick="submitForm()"><br>
+                    <div id = "form-instructions">
+                        <div id="form-questions">
+                            <label for="what">What and how are you wanting to share?</label>
+                            <textarea name="what" rows="8" cols="50" id="form-what"></textarea><br>
+                            <label for="why">Why are you wanting to share this?</label>
+                            <textarea name="why" rows="8" cols="50" id="form-why"></textarea><br>
+                            <label for="how">How does it apply to the chapel you selected?</label>
+                            <textarea name="how" rows="8" cols="50" id="form-how"></textarea><br>
+                            <label for="consent">To acknowledge that you understand submitting this interest form does not guarantee an opportunity to share during chapel, type "yes" below:</label>
+                            <input type="text" id="consent" name="consent"><br>
+                            <input type="button" value="Submit" onclick="submitForm()"><br>
+                        </div>
+                        <div id = "form-photo">
+                            <img src = "interest-form/collage.jpg" alt = "Interest Image">
+                        </div>
+                    </div>
                 </form>
             </div>
             <div id = "foot-container"></div>
