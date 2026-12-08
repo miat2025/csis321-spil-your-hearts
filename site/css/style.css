@@ -249,11 +249,13 @@
 }
 
 .interest-image{
+    position: relative;
     padding: 10px;
     display: block;
-    margin-right: 0px;
-    width: 300px;
-    height: 100px;
+    margin-right: 45px;
+    aspect-ratio: 1/0.85;
+    max-width: 850px;
+    max-height: 500px;
     align-items: center;
     width: auto;
     float: left;
